@@ -1,47 +1,45 @@
-# Computer Explorer LMS — Supabase connected starter
+# COMPUTER EXPLORER LMS VERSION 2.0
 
-Projek ini telah disambungkan kepada projek Supabase berikut:
-- Project ref: `jncregajgtwdjyhaspok`
-- Project URL: `https://jncregajgtwdjyhaspok.supabase.co`
-- Region: Singapore (`ap-southeast-1`)
-- Plan organisasi semasa: Free
+Starter projek React + Vite + Supabase untuk diterbitkan melalui GitHub Pages.
 
-## Teknologi
-- HTML, CSS, JavaScript
-- Supabase Auth + PostgreSQL + Row Level Security
-- GitHub Pages untuk hosting frontend statik
+## 1. Keperluan
+- Node.js 20 atau lebih baharu
+- Akaun GitHub
+- Projek Supabase
 
-## Status backend
-Database telah dicipta dan disahkan. Jadual `profiles`, `courses`, `modules`, `quiz_attempts`, `activity_submissions`, dan `module_progress` telah diwujudkan. Row Level Security aktif untuk semua jadual. Security advisor tidak melaporkan isu.
+## 2. Sediakan Supabase
+1. Buka projek Supabase anda.
+2. Pergi ke **SQL Editor**.
+3. Buka fail `supabase/schema.sql`, salin keseluruhan kandungan dan jalankan.
+4. Di **Authentication > Providers**, pastikan Email diaktifkan.
+5. Daftarkan akaun pengguna melalui aplikasi. Akaun baharu secara lalai menjadi `student`.
+6. Untuk menjadikan akaun pensyarah, dapatkan UUID pengguna daripada Authentication > Users, kemudian jalankan arahan SQL contoh di hujung `schema.sql`.
+7. Jangan sekali-kali letakkan `service_role` key dalam aplikasi web.
 
-`config.js` telah diisi dengan URL projek dan publishable key. Publishable key memang untuk frontend; jangan masukkan service-role/secret key.
+## 3. Tetapkan sambungan
+1. Salin `.env.example` kepada `.env`.
+2. Isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` dengan URL dan publishable/anon key daripada Project Settings > API.
+3. Jangan masukkan `service_role` key.
 
-## Terbitkan website
-1. Muat naik semua fail ke repository GitHub.
-2. Dalam repository, buka Settings > Pages.
-3. Pilih Deploy from a branch, branch `main`, folder `/root`, kemudian Save.
-4. Gunakan URL GitHub Pages yang diberikan.
-
-## Daftar pelajar dan guru
-- Pendaftaran terbuka mencipta akaun dengan role `student` secara automatik.
-- Untuk akaun guru, daftar akaun menggunakan e-mel guru dahulu. Kemudian jalankan SQL ini di Supabase SQL Editor dengan alamat e-mel sebenar:
-
-```sql
-update public.profiles
-set role = 'teacher'
-where id = (select id from auth.users where email = 'guru@institusi.edu.my');
+## 4. Jalankan di komputer
+```bash
+npm install
+npm run dev
 ```
+Buka alamat tempatan yang dipaparkan oleh Vite.
 
-Jangan dedahkan `service_role` key. Jangan membenarkan pengguna awam memilih role guru sendiri.
+## 5. Muat naik ke GitHub
+1. Cipta repository bernama **COMPUTEREXPLORER**.
+2. Muat naik semua kandungan folder projek ini ke repository (bukan folder ZIP luarnya).
+3. Pastikan branch utama bernama `main`.
+4. Buka **Settings > Pages** dan pilih **GitHub Actions** sebagai Build and deployment source.
+5. Setiap `git push` ke `main` akan membina dan menerbitkan laman secara automatik.
 
-## Ujian
-- Buka website dan daftar akaun pelajar.
-- Sahkan e-mel jika pengesahan e-mel diaktifkan.
-- Log masuk, jawab kuiz dan semak laporan.
-- Daftar akaun guru berasingan, tetapkan role melalui SQL, kemudian log masuk untuk melihat laporan kelas.
+URL sasaran: https://raifieasmadun.github.io/COMPUTEREXPLORER/
 
-## Nota kos dan had
-Sasaran projek ini ialah kos langganan RM0 menggunakan pelan percuma. Pelan percuma mempunyai had penggunaan, dan projek Supabase percuma boleh dijeda apabila tidak aktif. Semak kuota semasa di dashboard Supabase. Domain tersuai, kapasiti tambahan atau penggunaan melebihi kuota mungkin memerlukan bayaran.
-
-## Skop semasa
-Starter ini menyediakan UI, auth wiring, simpanan keputusan kuiz, dan laporan percubaan kuiz. Pengurusan kandungan guru, upload bahan PDF/video, dan rekod automatik kemajuan modul masih perlu dibangunkan lanjut sebelum digunakan sebagai LMS produksi penuh.
+## 6. Nota penting
+- `vite.config.js` telah ditetapkan kepada `/COMPUTEREXPLORER/`. Jika nama repository berubah, ubah nilai `base`.
+- GitHub Pages ialah hosting statik. Nilai `.env` tidak boleh disimpan sebagai rahsia pada frontend; URL projek dan anon/publishable key memang digunakan di sisi klien. Keselamatan data mesti bergantung pada Supabase Auth dan RLS.
+- GitHub Actions ini membina aplikasi. Untuk menggunakan Supabase pada laman yang telah diterbitkan, masukkan URL dan anon/publishable key ke dalam kod konfigurasi persekitaran sebelum build atau tetapkan proses build secrets/variables di GitHub Actions.
+- Rangka kerja awal ini menyediakan login, kawalan laluan mengikut peranan, paparan dashboard, senarai modul/tugasan dan asas pengurusan. Fungsi muat naik fail, semakan tugasan, pemarkahan, laporan penuh dan carta kemajuan perlu disambungkan pada komponen seterusnya.
+- Tiada modul kuiz atau peperiksaan dalam reka bentuk ini.
